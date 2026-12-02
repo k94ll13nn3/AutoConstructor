@@ -27,7 +27,7 @@ public sealed class TypeWithoutBaseParameterlessConstructorAnalyzer : Diagnostic
 
         if (symbol.GetAttribute(Source.AttributeFullName) is AttributeData attr)
         {
-            bool addParameterless = symbol.DeclaringSyntaxReferences[0].GetSyntax() is TypeDeclarationSyntax
+            bool addParameterless = symbol.DeclaringSyntaxReferences[0].GetSyntax(context.CancellationToken) is TypeDeclarationSyntax
                                     && attr.AttributeConstructor?.Parameters.Length > 0
                                     && attr.GetBoolParameterValue("addParameterless");
             if (addParameterless)

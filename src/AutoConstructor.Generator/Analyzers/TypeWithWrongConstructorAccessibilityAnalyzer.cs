@@ -25,7 +25,7 @@ public sealed class TypeWithWrongConstructorAccessibilityAnalyzer : DiagnosticAn
     {
         var symbol = (INamedTypeSymbol)context.Symbol;
 
-        if (symbol.DeclaringSyntaxReferences[0].GetSyntax() is TypeDeclarationSyntax typeDeclarationSyntax
+        if (symbol.DeclaringSyntaxReferences[0].GetSyntax(context.CancellationToken) is TypeDeclarationSyntax typeDeclarationSyntax
             && symbol.GetAttribute(Source.AttributeFullName) is AttributeData attribute
             && attribute.AttributeConstructor?.Parameters.Length > 0
             && attribute.GetParameterValue<string>("accessibility") is string { Length: > 0 } accessibilityValue

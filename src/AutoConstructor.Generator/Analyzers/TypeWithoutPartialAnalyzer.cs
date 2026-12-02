@@ -26,7 +26,7 @@ public sealed class TypeWithoutPartialAnalyzer : DiagnosticAnalyzer
     {
         var symbol = (INamedTypeSymbol)context.Symbol;
 
-        if (symbol.DeclaringSyntaxReferences[0].GetSyntax() is TypeDeclarationSyntax typeDeclarationSyntax
+        if (symbol.DeclaringSyntaxReferences[0].GetSyntax(context.CancellationToken) is TypeDeclarationSyntax typeDeclarationSyntax
             && symbol.HasAttribute(Source.AttributeFullName)
             && !typeDeclarationSyntax.Modifiers.Any(SyntaxKind.PartialKeyword))
         {

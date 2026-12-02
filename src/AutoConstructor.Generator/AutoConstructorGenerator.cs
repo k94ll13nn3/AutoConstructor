@@ -72,8 +72,8 @@ public sealed class AutoConstructorGenerator : IIncrementalGenerator
                 }
                 else if (item.result.Symbol is not null)
                 {
-                    string generatedCode = GenerateAutoConstructor(item.result.Symbol!, item.result.Fields, item.options);
-                    context.AddSource($"{item.result.Symbol!.Filename}.g.cs", generatedCode);
+                    string generatedCode = GenerateAutoConstructor(item.result.Symbol, item.result.Fields, item.options);
+                    context.AddSource($"{item.result.Symbol.Filename}.g.cs", generatedCode);
                 }
             }
         });

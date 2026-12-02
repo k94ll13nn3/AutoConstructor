@@ -25,7 +25,7 @@ public sealed class DefaultBaseAttributeAnalyzer : DiagnosticAnalyzer
     {
         var symbol = (INamedTypeSymbol)context.Symbol;
 
-        if (symbol.DeclaringSyntaxReferences[0].GetSyntax() is TypeDeclarationSyntax)
+        if (symbol.DeclaringSyntaxReferences[0].GetSyntax(context.CancellationToken) is TypeDeclarationSyntax)
         {
             var baseConstructors = symbol.Constructors
                 .Where(x => x.HasAttribute(Source.DefaultBaseAttributeFullName))
