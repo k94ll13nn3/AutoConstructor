@@ -77,7 +77,28 @@ namespace Test
     }
 }
 
-", IncrementalStepRunReason.New, IncrementalStepRunReason.Modified, IncrementalStepRunReason.Modified)]
+", IncrementalStepRunReason.Modified, IncrementalStepRunReason.Modified, IncrementalStepRunReason.Modified)]
+    [InlineData(@"
+namespace Test
+{
+    [AutoConstructor]
+    internal partial class Test
+    {
+        private readonly int _t = 0;
+    }
+}
+
+", @"
+namespace Test
+{
+    [AutoConstructor]
+    internal partial class Test
+    {
+        private readonly int _toto;
+    }
+}
+
+", IncrementalStepRunReason.New, IncrementalStepRunReason.Modified, IncrementalStepRunReason.New)]
     [InlineData(@"
 namespace Test
 {

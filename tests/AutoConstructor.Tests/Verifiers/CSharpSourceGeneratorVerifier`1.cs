@@ -113,7 +113,7 @@ namespace System.Runtime.CompilerServices
                         .Replace("\r\n", "\n", StringComparison.OrdinalIgnoreCase)
                         .Trim();
                 }
-                test.TestState.GeneratedSources.Add((typeof(AutoConstructorGenerator), generatedName, SourceText.From(generatedWithHeader, Encoding.UTF8)));
+                test.TestState.GeneratedSources.Add((typeof(AutoConstructorGenerator), generatedName, SourceText.From(generatedWithHeader, Encoding.UTF8, SourceHashAlgorithm.Sha256)));
             }
         }
 
