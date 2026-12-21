@@ -8,7 +8,7 @@ namespace AutoConstructor.Generator.Analyzers;
 [DiagnosticAnalyzer(LanguageNames.CSharp)]
 public sealed class InjectAttributeOnIgnoredFieldAnalyzer : DiagnosticAnalyzer
 {
-    public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics => ImmutableArray.Create(DiagnosticDescriptors.InjectAttributeOnIgnoredFieldRule);
+    public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics => [DiagnosticDescriptors.InjectAttributeOnIgnoredFieldRule];
 
     public override void Initialize(AnalysisContext context)
     {

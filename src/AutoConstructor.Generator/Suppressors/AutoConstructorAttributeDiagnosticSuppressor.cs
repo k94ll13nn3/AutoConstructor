@@ -12,7 +12,7 @@ public sealed class AutoConstructorAttributeDiagnosticSuppressor : DiagnosticSup
         suppressedDiagnosticId: "CS0436",
         justification: "It is expected to have multiple [AutoConstructor] attributes, and the default choice from Roslyn is fine to use.");
 
-    public override ImmutableArray<SuppressionDescriptor> SupportedSuppressions => ImmutableArray.Create(AutoConstructorAttributeAssemblyConflict);
+    public override ImmutableArray<SuppressionDescriptor> SupportedSuppressions => [AutoConstructorAttributeAssemblyConflict];
 
     public override void ReportSuppressions(SuppressionAnalysisContext context)
     {

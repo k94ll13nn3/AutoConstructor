@@ -9,10 +9,12 @@ namespace AutoConstructor.Generator.Analyzers;
 [DiagnosticAnalyzer(LanguageNames.CSharp)]
 public sealed class InitializerMethodAnalyzer : DiagnosticAnalyzer
 {
-    public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics => ImmutableArray.Create(
+    public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics =>
+    [
         DiagnosticDescriptors.MultipleInitializerMethodsRule,
         DiagnosticDescriptors.InitializerMethodMustBeParameterlessRule,
-        DiagnosticDescriptors.InitializerMethodMustReturnVoidRule);
+        DiagnosticDescriptors.InitializerMethodMustReturnVoidRule,
+    ];
 
     public override void Initialize(AnalysisContext context)
     {

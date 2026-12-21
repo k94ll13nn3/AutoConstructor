@@ -15,11 +15,12 @@ C# source generator that generates a constructor from readonly fields/properties
 
 ## Requirements
 
-| Version | Visual Studio | .NET SDK |
-|---------|---------------|----------|
-| <=1.3.0 | 16.10+        | 5.0.300+ |
-| >=2.0.0 | 17.0+         | 6.0.100+ |
-| >=5.0.0 | 17.6+         | 7.0.302+ |
+| Version | Visual Studio |  .NET SDK |
+|---------|---------------|-----------|
+| <= 1.3.0 | 16.10+        |  5.0.300+ |
+| >= 2.0.0 | 17.0+         |  6.0.100+ |
+| >= 5.0.0 | 17.6+         |  7.0.302+ |
+| >= 6.0.0 | 18.13+        | 11.0.100+ |
 
 ## Basic usage
 
